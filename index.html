@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>程式課期中飛行紀錄 | Paper Flight Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景裝飾 -->
+    <div class="bg-overlay"></div>
+    <div class="flight-paths" id="flightPaths"></div>
+
+    <!-- 滑鼠跟隨光源 -->
+    <div id="cursorLight" class="cursor-light"></div>
+
+    <main id="main-container">
+        <!-- 標題區 -->
+        <header class="header">
+            <h1>程式課期中飛行紀錄</h1>
+            <p class="subtitle">折起前三週的學習，重新展開每一次成長</p>
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span id="status-text">飛行狀態：記憶航線待選取</span>
+            </div>
+        </header>
+
+        <!-- 桌面區：顯示三張紙 -->
+        <section id="desk" class="desk-area">
+            <!-- 由 JavaScript 動態產生 -->
+        </section>
+        
+        <!-- 飛行中提示 -->
+        <div id="loading-tip" class="loading-tip">Page Opening...</div>
+        
+        <!-- 展示區：顯示 iframe 與 資料 -->
+        <section id="viewer" class="viewer-area hidden">
+            <button class="back-btn" id="backBtn">返回桌面</button>
+            
+            <div class="unfolded-paper">
+                <div class="paper-header">本週作品內容</div>
+                <div class="iframe-container">
+                    <iframe id="projectFrame" src="" frameborder="0"></iframe>
+                </div>
+                <div class="paper-footer">Archive of Week Learning</div>
+            </div>
+
+            <aside class="info-panel">
+                <div class="stamp" id="info-stamp">ARCHIVED</div>
+                <h2>飛行資料</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>紀錄編號</label>
+                        <span id="info-id">#01</span>
+                    </div>
+                    <div class="info-item">
+                        <label>本週主題</label>
+                        <span id="info-theme">主題</span>
+                    </div>
+                    <div class="info-item">
+                        <label>學習重點</label>
+                        <span id="info-focus">重點描述</span>
+                    </div>
+                    <div class="info-item">
+                        <label>飛行筆記</label>
+                        <p id="info-note">感悟與筆記</p>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <footer class="main-footer">
+            <p>從結構、樣式到互動，每一次摺疊與展開，都讓這份作品更完整</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

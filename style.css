@@ -1,0 +1,451 @@
+:root {
+    --bg-color: #f0f7ff;
+    --paper-color: #fdfdfd;
+    --text-main: #2c3e50;
+    --text-dim: #888;
+    --accent: #d4af37; /* 金色點綴 */
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.5);
+    --paper-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: "PingFang TC", "STKaiti", serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* 背景設計 */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #74b9ff 0%, #ffffff 100%);
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* 極簡雲朵 */
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+    opacity: 0.6;
+    filter: blur(20px);
+    animation: floatClouds 20s infinite linear;
+    /* 增加 transition 讓擾動效果更自然 */
+    transition: filter 1.5s ease-out, opacity 1.5s ease-out;
+}
+
+/* 飛機經過時的擾動狀態 */
+.cloud.perturbed {
+    filter: blur(50px);
+    opacity: 0.2;
+}
+
+.cloud-1 { width: 300px; height: 100px; top: 10%; left: -10%; }
+.cloud-2 { width: 400px; height: 120px; top: 40%; left: 80%; animation-delay: -5s; }
+.cloud-3 { width: 250px; height: 80px; top: 70%; left: 20%; animation-delay: -10s; }
+
+@keyframes floatClouds {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(110vw); }
+}
+
+.flight-paths {
+    position: fixed;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.cursor-light {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* 佈局 */
+#main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 40px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-style: italic;
+}
+
+.status-bar {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* 桌面區與紙張 */
+.desk-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+}
+
+.paper {
+    width: 220px;
+    height: 290px;
+    background: #fffef9;
+    /* 模擬橫線信紙紋理 */
+    background-image: repeating-linear-gradient(transparent, transparent 25px, rgba(0,0,0,0.04) 25px, rgba(0,0,0,0.04) 26px);
+    color: #2c2e31;
+    padding: 60px 25px 25px;
+    box-shadow: var(--paper-shadow);
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* 右上角折角效果 */
+.paper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 30px 30px 0;
+    border-color: transparent transparent rgba(0,0,0,0.05) transparent;
+    transition: all 0.4s ease;
+}
+
+.paper:hover::after {
+    border-width: 0 45px 45px 0;
+    border-color: transparent transparent rgba(0,0,0,0.1) transparent;
+}
+
+/* 頂部裝飾膠帶效果 */
+.paper::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 20%;
+    transform: rotate(-3deg);
+    width: 70px;
+    height: 25px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.03);
+    z-index: 5;
+    backdrop-filter: blur(1px);
+}
+
+.paper h3 {
+    font-size: 1.0rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #444;
+    margin-top: 10px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 5px;
+    width: 90%;
+}
+
+/* 手寫註記 */
+.paper-note {
+    font-family: "STKaiti", cursive;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 20px;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+/* 底部封存資訊 */
+.paper-archive {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 10px;
+    color: #aaa;
+    text-align: right;
+    font-family: monospace;
+}
+
+/* 已閱讀標記 */
+.status-badge {
+    position: absolute;
+    top: 40px;
+    right: -10px;
+    background: var(--accent);
+    color: white;
+    font-size: 9px;
+    padding: 2px 8px;
+    transform: rotate(15deg);
+    letter-spacing: 1px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+.paper:hover {
+    transform: translateY(-15px) scale(1.02) rotate(0deg) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* 抽出紙張動畫 */
+.pull-out {
+    transform: translateY(-60px) scale(1.05) rotate(0deg) !important;
+    z-index: 50;
+    pointer-events: none;
+}
+
+/* 摺紙動畫 */
+.folding {
+    pointer-events: none;
+    animation: foldAnim 1.5s forwards ease-in-out;
+}
+
+@keyframes foldAnim {
+    0% { transform: translateY(-60px) scale(1.05); }
+    30% { transform: scaleX(0.5) skewY(10deg); background: #eee; }
+    60% { transform: scale(0.3, 0.6) rotateX(70deg) rotateZ(-20deg); }
+    100% { 
+        transform: scale(0.1, 0.4) rotateZ(-45deg); 
+        width: 120px;
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        background: #fff;
+    }
+}
+
+/* 飛行動畫 */
+.flying {
+    /* 使用更具動感的貝茲曲線，並增加一點點弧度偏移 */
+    animation: flyAway 1.2s forwards cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+@keyframes flyAway {
+    0% { 
+        opacity: 1; 
+        transform: scale(0.1, 0.4) rotateZ(-45deg);
+    }
+    /* 動態方向會由 JS 在 runtime 注入變數或計算 */
+    100% { 
+        transform: var(--fly-destination) rotate(-60deg) scale(0.05); 
+        opacity: 0;
+    }
+}
+
+/* 永久留下的飛行路徑 */
+.flight-trail {
+    position: fixed;
+    background: none;
+    border: 1px dashed rgba(212, 175, 55, 0.2);
+    pointer-events: none;
+    z-index: -1;
+    animation: trailFadeIn 1s forwards;
+}
+
+@keyframes trailFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 展示區 */
+.viewer-area {
+    display: flex;
+    gap: 40px;
+    height: 80vh;
+    animation: fadeIn 1s forwards;
+}
+
+.unfolded-paper {
+    flex: 2;
+    background: var(--paper-color);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.unfolded-paper:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+.paper-header { color: #999; font-size: 12px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+.paper-footer { color: #999; font-size: 11px; margin-top: 15px; text-align: center; border-top: 1px solid #eee; padding-top: 10px; }
+
+.iframe-container {
+    flex: 1;
+    width: 100%;
+    background: #fff;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.info-panel {
+    flex: 1;
+    padding-top: 40px;
+}
+
+.info-panel h2 {
+    font-weight: 300;
+    font-size: 24px;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* 印章效果 */
+.stamp {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: 3px solid rgba(212, 175, 55, 0.3);
+    color: rgba(212, 175, 55, 0.4);
+    padding: 5px 15px;
+    font-weight: 900;
+    font-size: 1.2rem;
+    transform: rotate(20deg);
+    border-radius: 5px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+    font-family: 'Arial Black', sans-serif;
+    opacity: 0; /* 預設隱藏，由動畫帶入 */
+}
+
+/* 印章蓋下的動畫 */
+.stamp.animate {
+    animation: stampLand 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes stampLand {
+    0% { transform: scale(5) rotate(0deg); opacity: 0; filter: blur(5px); }
+    100% { transform: scale(1) rotate(20deg); opacity: 1; filter: blur(0); }
+}
+
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.info-item label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.info-item span, .info-item p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* 返回按鈕 */
+.back-btn {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: 1px solid var(--text-dim);
+    color: var(--text-dim);
+    padding: 5px 15px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    color: var(--bg-color);
+    background: var(--text-main);
+}
+
+.hidden { display: none; }
+
+.loading-tip {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-style: italic;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.show-tip { animation: tipFade 2s forwards; }
+
+@keyframes tipFade {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.main-footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: auto;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
